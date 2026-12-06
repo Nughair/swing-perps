@@ -27,3 +27,7 @@ for i in $(seq 1 40); do curl -sf https://nughair.github.io/swing-perps/ >/dev/n
 (cd /workspace/solperps/tools && URL="https://nughair.github.io/swing-perps/?burner=1" \
   FUND_CMD="bash -lc 'source /workspace/solperps/env.sh; solana transfer -ud -k ~/solperps-keys/deployer.json --allow-unfunded-recipient PUB 0.05 >/dev/null'" \
   node record.mjs) || echo "video recording failed; retry tools/record.mjs once Pages is live"
+# publish the video as a release asset
+[ -f /workspace/solperps/video/swing-demo.mp4 ] && gh release create demo-v1 /workspace/solperps/video/swing-demo.mp4 -R Nughair/swing-perps \
+  --title "Swing demo video (devnet)" --notes "90-second captioned product demo recorded on Solana devnet." || true
+echo "ALL DONE"
