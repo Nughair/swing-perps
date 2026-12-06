@@ -11,6 +11,7 @@ pgrep -f "scripts/keeper.ts" >/dev/null || (RPC_URL=$RPC nohup npx tsx scripts/k
 pgrep -f "scripts/demo-traders.ts" >/dev/null || (RPC_URL=$RPC SLEEP_SECS=900 nohup npx tsx scripts/demo-traders.ts > /workspace/solperps/traders.log 2>&1 &)
 # backup keeper via GitHub Actions (devnet-only key)
 gh secret set KEEPER_KEYPAIR -R Nughair/swing-perps < ~/solperps-keys/keeper.json
+gh workflow enable keeper-backup -R Nughair/swing-perps || true
 # web -> gh-pages
 (cd web && npx vite build >/dev/null)
 rm -rf /tmp/swing-pages && cp -r web/dist /tmp/swing-pages && touch /tmp/swing-pages/.nojekyll
