@@ -1,0 +1,22 @@
+{
+  "name": "swing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "tsx scripts/e2e.ts",
+    "bootstrap": "tsx scripts/bootstrap.ts",
+    "keeper": "tsx scripts/keeper.ts"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "1.2.2",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "bn.js": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.6",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

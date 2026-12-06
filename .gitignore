@@ -1,0 +1,14 @@
+.anchor
+.DS_Store
+target
+**/*.rs.bk
+node_modules
+test-ledger
+.yarn
+.surfpool
+node_modules
+web/node_modules
+web/dist
+.anchor
+test-ledger
+*.log
