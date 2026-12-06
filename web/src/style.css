@@ -102,3 +102,5 @@ table.pos { width:100%; border-collapse:collapse; font-size:13px; }
 .toast.err { border-left-color:var(--dn); } .toast.ok { border-left-color:#5fe3a6; }
 footer { margin-top:34px; padding-top:12px; border-top:1.5px solid var(--ink); font:11px "IBM Plex Mono"; color:var(--mut); }
 @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } .ticket { position:static; } .hero { grid-template-columns:1fr; } .stats { grid-column:1; grid-row:auto; } .hero h1 { font-size:40px; } .risk { grid-template-columns:1fr; } }
+
+.hook { grid-column:1; font-size:14px; border-left:4px solid var(--acc); padding:6px 0 6px 12px !important; background:#efe9dc; }

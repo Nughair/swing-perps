@@ -103,7 +103,7 @@ export function useActivity(tick: number) {
   const [items, setItems] = useState<Activity[]>([]);
   useEffect(() => {
     (async () => {
-      const sigs = await connection.getSignaturesForAddress(readProgram.programId, { limit: 40 });
+      const sigs = await connection.getSignaturesForAddress(readProgram.programId, { limit: 25 });
       const txs = await connection.getTransactions(sigs.filter((s) => !s.err).map((s) => s.signature), { maxSupportedTransactionVersion: 0 });
       const parser = new EventParser(readProgram.programId, readProgram.coder);
       const out: Activity[] = [];

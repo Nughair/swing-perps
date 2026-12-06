@@ -40,7 +40,7 @@ export default function App() {
   const [tab, setTab] = useState<"trade" | "lp">("trade");
   const usdcBal = useUsdcBalance(publicKey, tick);
   const { positions, lps } = usePositions(publicKey, markets, tick);
-  const activity = useActivity(tick);
+  const activity = useActivity(Math.floor(tick / 2));
   const now = useNow();
   const m = markets.find((x) => x.id === sel) || markets[0];
   const program = useMemo(() => (wallet ? getProgram(new AnchorProvider(connection, wallet, { commitment: "confirmed" })) : null), [wallet]);
@@ -89,6 +89,19 @@ export default function App() {
         <p>Prediction markets only pay at resolution and lock capital 1:1. Swing lists perpetual futures on a market's
           probability, so you can go long or short <b>"Bitcoin dips to $40k: 53% → 60%"</b> with leverage, exit any minute, and never
           wait months for an outcome. The risk engine knows the market will resolve: leverage tapers to 1× as the date nears.</p>
+        {(() => {
+          let best: any = null;
+          for (const x of markets) {
+            const h = x.pm?.history || []; if (h.length < 10) continue;
+            const ps = h.map((q) => q.p); const lo = Math.min(...ps), hi = Math.max(...ps);
+            if (!best || hi - lo > best.range) {
+              const first = ps[0], last = ps[ps.length - 1];
+              const ext = Math.abs(hi - first) > Math.abs(lo - first) ? hi : lo;
+              best = { range: hi - lo, q: x.question, first, ext, last };
+            }
+          }
+          return best && best.range > 0.08 ? <p className="hook">This week, <i>“{best.q}”</i> went <b>{(best.first * 100).toFixed(0)}% → {(best.ext * 100).toFixed(0)}% → {(best.last * 100).toFixed(0)}%</b>. A share only pays at the end. Every one of those moves is tradable here.</p> : null;
+        })()}
         <div className="stats">
           <div><span>Open interest</span><b>${usd(totals.oi, 0)}</b></div>
           <div><span>Volume</span><b>${usd(totals.vol, 0)}</b></div>

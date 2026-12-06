@@ -66,7 +66,7 @@ Odds are bounded in [0, 1]. Swing uses that instead of fighting it.
 7. **Early resolution** (the event happens before the scheduled date) settles every position at 0 or 1;
    holders call `close_position` with no fee.
 
-All of this is ~600 lines of Anchor in [`programs/swing/src`](programs/swing/src) with the pure math in
+All of this is ~900 lines of Anchor (incl. tests) in [`programs/swing/src`](programs/swing/src) with the pure math in
 [`math.rs`](programs/swing/src/math.rs) (unit-tested) and an end-to-end scenario in
 [`scripts/e2e.ts`](scripts/e2e.ts).
 
